@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peo Engineering - Professional Chat Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #F5E8B5;
+            --pure-white: #FFFFFF;
+            --off-white: #F8F8F8;
+            --light-gray: #E8E8E8;
+            --medium-gray: #A0A0A0;
+            --dark-gray: #505050;
+            --pure-black: #000000;
+            --user-msg: #0084ff;
+            --bot-msg: #f0f0f0;
+            --modal-bg: rgba(6, 5, 5, 0.8);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --danger-red: #e74c3c;
+            --danger-dark: #c0392b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('./images/peo.png');
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--pure-black);
+        }
+
+        /* Main Content */
+        .main-content {
+            text-align: center;
+            color: var(--pure-white);
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .company-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+        }
+
+        .main-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--light-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .main-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 30px;
+        }
+
+        /* Chat Toggle Button */
+        .chat-toggle-btn {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: var(--pure-black);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-md);
+            margin-top: 20px;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .chat-toggle-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--modal-bg);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Chat Container (Modal) */
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 85vh;
+            max-height: 700px;
+            background: var(--pure-white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Chat Header */
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, var(--pure-black), #1a1a1a);
+            color: var(--pure-white);
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-logo {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+        }
+
+        .chat-header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .chat-header span {
+            color: var(--primary-gold);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--light-gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .back-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--light-gold);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+            transform: translateX(-3px);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--light-gold);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-gold);
+            color: var(--pure-black);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        /* Clear Chat Button */
+        .clear-btn {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            color: #ffb8b8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .clear-btn:hover {
+            background: rgba(231, 76, 60, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Chat Messages Area */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background-color: #f8f9fa;
+            background-image: radial-gradient(circle at 15px 15px, rgba(212, 175, 55, 0.08) 1px, transparent 0);
+            background-size: 40px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Welcome Message */
+        .welcome-message {
+            background: linear-gradient(135deg, var(--pure-black), #2a2a2a);
+            color: var(--pure-white);
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--primary-gold);
+        }
+
+        .welcome-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+        }
+
+        .welcome-message h2 {
+            color: var(--primary-gold);
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .welcome-message p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .quick-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--light-gold);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .quick-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Message Styles */
+        .message {
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 20px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+            line-height: 1.5;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--user-msg), #0066cc);
+            color: var(--pure-white);
+            border-bottom-right-radius: 8px;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background: var(--pure-white);
+            color: var(--pure-black);
+            border-bottom-left-radius: 8px;
+            border: 1px solid var(--light-gray);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .message-read {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .message-read:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            align-self: flex-start;
+            background-color: var(--pure-white);
+            padding: 14px 18px;
+            border-radius: 20px;
+            border-bottom-left-radius: 8px;
+            width: 70px;
+            border: 1px solid var(--light-gray);
+        }
+
+        .typing-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background-color: var(--medium-gray);
+            margin: 0 3px;
+            animation: typing 1.5s infinite ease-in-out;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Chat Input Area */
+        .chat-input-area {
+            padding: 20px 25px;
+            background-color: var(--pure-white);
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background-color: var(--off-white);
+            font-weight: 500;
+        }
+
+        .message-input:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        .action-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: var(--pure-black);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .voice-btn.listening {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 65, 108, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 65, 108, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 65, 108, 0); }
+        }
+
+        /* Suggestions Panel */
+        .suggestions-panel {
+            padding: 15px 25px;
+            background-color: var(--off-white);
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .suggestion-btn {
+            background: var(--pure-white);
+            border: 1px solid var(--primary-gold);
+            color: var(--pure-black);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .suggestion-btn:hover {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: var(--pure-white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Info Cards for Bot Responses */
+        .info-card {
+            background: var(--pure-white);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 12px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        .info-card h4 {
+            color: var(--primary-gold);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+        }
+
+        .info-card li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            position: relative;
+            padding-left: 5px;
+        }
+
+        .info-card li:before {
+            content: "•";
+            color: var(--primary-gold);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .map-container {
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 15px;
+            border: 2px solid var(--primary-gold);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item i {
+            color: var(--primary-gold);
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Scrollbar Styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gold);
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Confirmation Modal */
+        .confirmation-modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--pure-white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            display: none;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 3px solid var(--danger-red);
+        }
+
+        .confirmation-modal h3 {
+            color: var(--danger-red);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .confirmation-modal p {
+            color: var(--dark-gray);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, var(--danger-red), var(--danger-dark));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .cancel-btn {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .cancel-btn:hover {
+            background: var(--medium-gray);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 90vh;
+                max-height: none;
+                border-radius: 16px;
+            }
+            
+            .chat-header {
+                padding: 15px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .header-left h1 {
+                font-size: 1.3rem;
+            }
+            
+            .chat-logo {
+                height: 35px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+            
+            .chat-input-area {
+                padding: 15px;
+            }
+            
+            .action-btn {
+                width: 44px;
+                height: 44px;
+            }
+            
+            .welcome-message {
+                padding: 20px;
+            }
+            
+            .chat-messages {
+                padding: 15px;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .main-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-left h1 {
+                font-size: 1.1rem;
+            }
+            
+            .language-selector {
+                gap: 6px;
+            }
+            
+            .lang-btn {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+            }
+            
+            .clear-btn {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+            }
+            
+            .message {
+                max-width: 90%;
+                padding: 12px 15px;
+            }
+            
+            .info-card {
+                padding: 15px;
+            }
+            
+            .suggestions-panel {
+                padding: 12px 15px;
+            }
+            
+            .main-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .chat-toggle-btn {
+                padding: 16px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        <img src="./images/Logo.jpg" alt="Peo Engineering Logo" class="company-logo">
+        <h1>PEO ENGINEERING</h1>
+        <p>Engineering Excellence Since 2010. Specializing in steel fabrication, manufacturing, and industrial solutions across South Africa.</p>
+        
+        <div style="margin: 30px 0;">
+            <h3 style="color: var(--primary-gold); margin-bottom: 20px;">Our Core Services</h3>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 30px;">
+                <span style="background: rgba(212, 175, 55, 0.1); padding: 10px 20px; border-radius: 20px; color: var(--light-gold);">Steel Fabrication</span>
+                <span style="background: rgba(212, 175, 55, 0.1); padding: 10px 20px; border-radius: 20px; color: var(--light-gold);">Scaffolding</span>
+                <span style="background: rgba(212, 175, 55, 0.1); padding: 10px 20px; border-radius: 20px; color: var(--light-gold);">Construction</span>
+                <span style="background: rgba(212, 175, 55, 0.1); padding: 10px 20px; border-radius: 20px; color: var(--light-gold);">Engineering Solutions</span>
+            </div>
+        </div>
+
+        <button class="chat-toggle-btn" id="openChatBtn">
+            <i class="fas fa-robot"></i> Chat with Our Assistant
+        </button>
+        <button class="chat-toggle-btn" id="closeChatBtn" onclick="window.location.href='index.html'">
+            <i class="fas fa-times"></i> Close Chat
+        </button>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <img src="./images/Logo.jpg" alt="Peo Engineering Logo" class="chat-logo">
+                    <h1>PEO <span>ENGINEERING</span> Assistant</h1>
+                </div>
+                <div class="header-right">
+                    <button class="clear-btn" id="clearChatBtn">
+                        <i class="fas fa-trash-alt"></i> Clear 
+                    </button>
+                    <a href="index.html" class="back-btn" id="backBtn">
+                        <i class="fas fa-arrow-left"></i> Back 
+                    </a>
+                    <div class="language-selector">
+                        <button class="lang-btn active" data-lang="en">
+                            <i class="flag-icon flag-icon-gb"></i> EN
+                        </button>
+                        <button class="lang-btn" data-lang="zu">
+                            <i class="flag-icon flag-icon-za"></i> ZU
+                        </button>
+                    </div>
+                    <button class="close-btn" id="closeChatBtn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirmation Modal -->
+            <div class="confirmation-modal" id="confirmationModal">
+                <h3><i class="fas fa-exclamation-triangle"></i> Clear Chat History</h3>
+                <p>Are you sure you want to clear all chat messages? This action cannot be undone.</p>
+                <div class="modal-buttons">
+                    <button class="cancel-btn" id="cancelClearBtn">Cancel</button>
+                    <button class="confirm-btn" id="confirmClearBtn">Clear All Messages</button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="welcome-message">
+                    <h2><i class="fas fa-robot"></i> Welcome to Peo Engineering Assistant</h2>
+                    <p>Hello! I'm your professional engineering assistant. I can help you with information about Peo Engineering's services, products, and solutions.</p>
+                </div>
+            </div>
+
+            <!-- Suggestions Panel -->
+            <div class="suggestions-panel" id="suggestionsPanel">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Assistant is online</span>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px;">
+                    <div class="suggestion-btn" data-question="location">📍 Location</div>
+                    <div class="suggestion-btn" data-question="services">🛠️ Services</div>
+                    <div class="suggestion-btn" data-question="products">📦 Products</div>
+                    <div class="suggestion-btn" data-question="partners">🤝 Partners</div>
+                    <div class="suggestion-btn" data-question="contact">📞 Contact</div>
+                    <div class="suggestion-btn" data-question="hours">⏰ Business Hours</div>
+                    <div class="suggestion-btn" data-question="quote">💰 Get a Quote</div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <input type="text" class="message-input" id="messageInput" placeholder="Type your engineering query here..." autocomplete="off">
+                <button class="action-btn voice-btn" id="voiceBtn" title="Voice Input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="action-btn" id="sendBtn" title="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const modalOverlay = document.getElementById('modalOverlay');
+            const openChatBtn = document.getElementById('openChatBtn');
+            const closeChatBtn = document.getElementById('closeChatBtn');
+            const backBtn = document.getElementById('backBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const voiceBtn = document.getElementById('voiceBtn');
+            const suggestionsPanel = document.getElementById('suggestionsPanel');
+            const clearChatBtn = document.getElementById('clearChatBtn');
+            const confirmationModal = document.getElementById('confirmationModal');
+            const confirmClearBtn = document.getElementById('confirmClearBtn');
+            const cancelClearBtn = document.getElementById('cancelClearBtn');
+            
+            // Language management
+            let currentLanguage = 'en';
+            const langButtons = document.querySelectorAll('.lang-btn');
+            
+            // Professional bot responses in both languages
+            const botResponses = {
+                en: {
+                    welcome: "Hello! I'm your dedicated Peo Engineering assistant. How can I support your engineering needs today?",
+                    location: "Our headquarters are strategically located at:<br><strong>Unit 51, Sildale Park, Silvertondale, Conveyor Road, Pretoria</strong><br>This central location allows us to serve clients efficiently across Gauteng.",
+                    services: "We specialize in comprehensive engineering solutions:",
+                    products: "We supply premium engineering products:",
+                    partners: "Strategic partnerships are key to our success:",
+                    contact: "Connect with our engineering team through multiple channels:",
+                    hours: "Standard Business Hours:<br><strong>Monday - Friday:</strong> 7:30 AM - 5:00 PM<br><strong>Saturday:</strong> 8:00 AM - 1:00 PM<br><strong>Sunday & Public Holidays:</strong> Closed<br><em>Emergency services available for registered clients.</em>",
+                    quote: "For a detailed quotation, please provide:<br>• Project specifications<br>• Required materials<br>• Timeline requirements<br><br>Our engineering team will provide a comprehensive quote within <strong>24 business hours</strong>.",
+                    unknown: "I'm trained to assist with:<br>• Location & contact information<br>• Services & capabilities<br>• Product specifications<br>• Partnership inquiries<br>• Quotation requests<br><br>How may I assist you specifically?",
+                    thanks: "You're welcome! As your trusted engineering partner, we're committed to your success. What else can I help you with today?",
+                    quote_request: "Thank you for your interest. Please provide project details or schedule a consultation with our engineering team for accurate pricing.",
+                    // Greetings responses
+                    greeting_morning: "Good morning! ☀️ Welcome to Peo Engineering. How may I assist you with your engineering requirements today?",
+                    greeting_afternoon: "Good afternoon! 🌤️ Welcome to Peo Engineering. What engineering solutions can I help you with today?",
+                    greeting_evening: "Good evening! 🌙 Welcome to Peo Engineering. How can I assist you with your engineering needs?",
+                    greeting_night: "Good night! 🌙 Welcome to Peo Engineering. How can I assist you with your engineering needs?",
+                    greeting_general: "Hello! 👋 Welcome to Peo Engineering. I'm here to assist with all your engineering inquiries. How can I help you today?",
+                    // Clear chat response
+                    clear_chat: "Chat history has been cleared. How can I assist you with Peo Engineering today?"
+                },
+                zu: {
+                    welcome: "Sawubona! Ngingusizo wakho wePeo Engineering. Ngingakusiza kanjani ngezidingo zakho zobunjiniyela namuhla?",
+                    location: "Indlunkulu yethu itholakala ku:<br><strong>Unit 51, Sildale Park, Silvertondale, Conveyor Road, Pretoria</strong><br>Lesi sizinda esimaphakathi sivumela ukuthi sisekele amakhasimende ngempumelelo kulo lonke iGauteng.",
+                    services: "Sigxile ezixazululweni zobunjiniyela ezibanzi:",
+                    products: "Sikuletha imikhiqizo yobunjiniyela ekhaliphile:",
+                    partners: "Ubambisano lweqhinga lubalulekile empumelelweni yethu:",
+                    contact: "Xhumana nethimba lethu lobunjiniyela ngezindlela eziningi:",
+                    hours: "Amahora Omsebenzi Ajwayelekile:<br><strong>Msombuluko - Lwesihlanu:</strong> 7:30 AM - 5:00 PM<br><strong>Mgqibelo:</strong> 8:00 AM - 1:00 PM<br><strong>Isonto & Amaholide:</strong> Kuvaliwe<br><em>Izinsiza eziphuthumayo ziyatholakala kumakhasimende abhalisiwe.</em>",
+                    quote: "Ukwenza isilinganiso esinemininingwane, sicela unikeze:<br>• Imininingwane yephrojekthi<br>• Izinto ezidingekayo<br>• Izidingo zesikhathi<br><br>Ithimba lethu lobunjiniyela lizonikeza isilinganiso esibanzi ngaphakathi <strong>kwamahora angama-24 omsebenzi</strong>.",
+                    unknown: "Ngifundiswe ukusiza nge:<br>• Indawo & ulwazi lokuxhumana<br>• Izinsiza & amakhono<br>• Imininingwane yomkhiqizo<br>• Imibuzo yokubambisana<br>• Izicelo zesilinganiso<br><br>Ngingakusiza kanjani ngokuqondile?",
+                    thanks: "Wamukelekile! Njengomlingani wakho wethembayo lobunjiniyela, sizimisele empumelelweni yakho. Yini enye engingakusiza ngayo namuhla?",
+                    quote_request: "Siyabonga ngentshisekelo yakho. Sicela unikeze imininingwane yephrojekthi noma uhlele ukuxoxisana nethimba lethu lobunjiniyela ukuze uthole amanani anembile.",
+                    // Greetings responses
+                    greeting_morning: "Sawubona ekuseni! ☀️ Wamukelekile kwiPeo Engineering. Ngingakusiza kanjani ngezidingo zakho zobunjiniyela namuhla?",
+                    greeting_afternoon: "Sawubona ntambama! 🌤️ Wamukelekile kwiPeo Engineering. Yiziphi izixazululo zobunjiniyela engingakusiza ngazo namuhla?",
+                    greeting_evening: "Sawubona kusihlwa! 🌙 Wamukelekile kwiPeo Engineering. Ngingakusiza kanjani ngezidingo zakho zobunjiniyela?",
+                    greeting_general: "Sawubona! 👋 Wamukelekile kwiPeo Engineering. Ngilapha ukukusiza ngalo lonke ulwazi olumayelana nobunjiniyela. Ngingakusiza kanjani namuhla?",
+                    // Clear chat response
+                    clear_chat: "Umlando wengxoxo ususiwe. Ngingakusiza kanjani ngePeo Engineering namuhla?"
+                }
+            };
+
+            // Enhanced services and products data
+            const services = [
+                "Precision Steel Cutting & Fabrication",
+                "Structural Steel Bending & Shaping", 
+                "Advanced Plasma Cutting Technology",
+                "Certified CO₂ Welding Services",
+                "Heavy-Duty Eccentric Pressing",
+                "Custom Angle Iron Solutions",
+                "Industrial Scaffolding Design & Installation",
+                "Quality Control & Inspection"
+            ];
+            
+            const products = [
+                "Heavy & Light Duty Scaffolding Systems",
+                "Industrial Palisade Fencing Solutions",
+                "Commercial Steel Seating & Refuse Solutions",
+                "Mobile Braai & Outdoor Cooking Systems",
+                "Structural Construction Components",
+                "Custom Staircase & Access Solutions",
+                "Safety Equipment & Accessories",
+                "Maintenance & Replacement Parts"
+            ];
+            
+            const partners = [
+                "Pinnacle Scaffolding (Strategic Partner)",
+                "ISO-Certified Material Suppliers",
+                "Engineering Regulatory Bodies",
+                "Construction Industry Associations"
+            ];
+            
+            const contacts = [
+                {icon: "fas fa-phone", text: "+27 128 046 406", subtext: "Main Office"},
+                {icon: "fab fa-whatsapp", text: "+27 695 791 637", subtext: "WhatsApp Business"},
+                {icon: "fas fa-envelope", text: "info@peoengineering.co.za", subtext: "Technical Inquiries"},
+                {icon: "fas fa-envelope", text: "sales@peoengineering.co.za", subtext: "Quotation Requests"},
+                {icon: "fas fa-globe", text: "www.peoengineering.co.za", subtext: "Portfolio & Case Studies"},
+                {icon: "fab fa-linkedin", text: "Peo Engineering", subtext: "Industry Network"}
+            ];
+
+            // Modal functionality
+            openChatBtn.addEventListener('click', function() {
+                modalOverlay.style.display = 'flex';
+                messageInput.focus();
+                // Check if it's first time or chat was cleared
+                if (!chatMessages.querySelector('.welcome-message')) {
+                    addBotMessage(botResponses[currentLanguage].welcome, currentLanguage);
+                }
+            });
+
+            closeChatBtn.addEventListener('click', function() {
+                modalOverlay.style.display = 'none';
+            });
+
+            backBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modalOverlay.style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                }
+            });
+
+            // Initialize chat
+            function initializeChat() {
+                const welcomeDiv = document.querySelector('.welcome-message');
+                if (welcomeDiv) {
+                    welcomeDiv.remove();
+                }
+            }
+
+            // Language switching
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    if (lang !== currentLanguage) {
+                        currentLanguage = lang;
+                        langButtons.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // Send message function
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message === '') return;
+                
+                addUserMessage(message);
+                messageInput.value = '';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Process after a delay
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    processMessage(message);
+                }, 1200);
+            }
+
+            // Add user message to chat
+            function addUserMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user-message';
+                messageDiv.innerHTML = `
+                    ${text}
+                    <div class="message-time">${getCurrentTime()}</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Add bot message to chat
+            function addBotMessage(text, lang) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                messageDiv.innerHTML = `
+                    ${text}
+                    <div class="message-time">${getCurrentTime()}</div>
+                    <div class="message-read" onclick="markAsRead(this)"><i class="fas fa-check-double"></i> Mark read</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Show typing indicator
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = `
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Remove typing indicator
+            function removeTypingIndicator() {
+                const typingIndicator = document.getElementById('typingIndicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+
+            // Get greeting based on time of day
+            function getGreeting(lang) {
+                const hour = new Date().getHours();
+                
+                if (hour >= 5 && hour < 12) {
+                    return lang === 'en' ? botResponses.en.greeting_morning : botResponses.zu.greeting_morning;
+                } else if (hour >= 12 && hour < 17) {
+                    return lang === 'en' ? botResponses.en.greeting_afternoon : botResponses.zu.greeting_afternoon;
+                } else if (hour >= 17 && hour < 22) {
+                    return lang === 'en' ? botResponses.en.greeting_evening : botResponses.zu.greeting_evening;
+                } else {
+                    return lang === 'en' ? botResponses.en.greeting_general : botResponses.zu.greeting_general;
+                }
+            }
+
+            // Process user message with enhanced responses
+            function processMessage(message) {
+                const lowerMsg = message.toLowerCase();
+                let response = '';
+                let extraHTML = '';
+                
+                // Check for greetings
+                if (lowerMsg.includes('hello') || lowerMsg.includes('hi ') || lowerMsg.includes('hey ') || 
+                    lowerMsg.includes('good morning') || lowerMsg.includes('good afternoon') || 
+                    lowerMsg.includes('good evening') || lowerMsg === 'hi' || lowerMsg === 'hello' ||
+                    lowerMsg === 'hey' || lowerMsg.includes('sawubona') || lowerMsg.includes('molo')) {
+                    
+                    response = getGreeting(currentLanguage);
+                }
+                // Enhanced response logic
+                else if (lowerMsg.includes('location') || lowerMsg.includes('address') || lowerMsg.includes('where') || lowerMsg.includes('based')) {
+                    response = botResponses[currentLanguage].location;
+                    extraHTML = `
+                        <div class="info-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Strategic Location</h4>
+                            <p><strong>Unit 51, Sildale Park, Silvertondale</strong></p>
+                            <p>Conveyor Road, Pretoria, 0184</p>
+                            <p style="color: var(--dark-gold); margin-top: 10px; font-size: 0.9rem;">
+                                <i class="fas fa-truck"></i> Central logistics hub for Gauteng deliveries
+                            </p>
+                            <div class="map-container">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.8657463998784!2d28.229742476177053!3d-25.74226417736198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9561d8d7c851b7%3A0x8bd20f249e9d4fbc!2sConveyor%20Rd%2C%20Pretoria!5e0!3m2!1sen!2sza!4v1690288977590!5m2!1sen!2sza" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    `;
+                } 
+                else if (lowerMsg.includes('service') || lowerMsg.includes('offer') || lowerMsg.includes('capability') || lowerMsg.includes('what can')) {
+                    response = botResponses[currentLanguage].services;
+                    extraHTML = `
+                        <div class="info-card">
+                            <h4><i class="fas fa-cogs"></i> Professional Engineering Services</h4>
+                            <p style="margin-bottom: 15px; color: var(--dark-gray); font-size: 0.95rem;">ISO-compliant engineering solutions with quality assurance</p>
+                            <ul>
+                                ${services.map(service => `<li>${service}</li>`).join('')}
+                            </ul>
+                            <p style="margin-top: 15px; padding: 10px; background: var(--light-gold); border-radius: 8px; font-size: 0.9rem;">
+                                <i class="fas fa-certificate"></i> All services include quality certification and post-installation support
+                            </p>
+                        </div>
+                    `;
+                }
+                else if (lowerMsg.includes('product') || lowerMsg.includes('supply') || lowerMsg.includes('sell') || lowerMsg.includes('stock')) {
+                    response = botResponses[currentLanguage].products;
+                    extraHTML = `
+                        <div class="info-card">
+                            <h4><i class="fas fa-box-open"></i> Premium Product Portfolio</h4>
+                            <p style="margin-bottom: 15px; color: var(--dark-gray); font-size: 0.95rem;">Certified materials with traceable origins</p>
+                            <ul>
+                                ${products.map(product => `<li>${product}</li>`).join('')}
+                            </ul>
+                            <p style="margin-top: 15px; padding: 10px; background: var(--light-gold); border-radius: 8px; font-size: 0.9rem;">
+                                <i class="fas fa-shield-alt"></i> All products meet SABS standards and include warranty
+                            </p>
+                        </div>
+                    `;
+                }
+                else if (lowerMsg.includes('partner') || lowerMsg.includes('collaborat') || lowerMsg.includes('pinnacle') || lowerMsg.includes('association')) {
+                    response = botResponses[currentLanguage].partners;
+                    extraHTML = `
+                        <div class="info-card">
+                            <h4><i class="fas fa-handshake"></i> Strategic Partnerships</h4>
+                            <p style="margin-bottom: 15px; color: var(--dark-gray);">Collaborating with industry leaders for comprehensive solutions</p>
+                            <ul>
+                                ${partners.map(partner => `<li>${partner}</li>`).join('')}
+                            </ul>
+                            <p style="margin-top: 15px; padding: 10px; background: var(--light-gold); border-radius: 8px; font-size: 0.9rem;">
+                                <i class="fas fa-users"></i> Partner network ensures access to latest technologies and standards
+                            </p>
+                        </div>
+                    `;
+                }
+                else if (lowerMsg.includes('contact') || lowerMsg.includes('phone') || lowerMsg.includes('email') || lowerMsg.includes('whatsapp') || lowerMsg.includes('call')) {
+                    response = botResponses[currentLanguage].contact;
+                    extraHTML = `
+                        <div class="info-card">
+                            <h4><i class="fas fa-address-book"></i> Professional Contact Channels</h4>
+                            <div class="contact-info">
+                                ${contacts.map(contact => `
+                                    <div class="contact-item">
+                                        <i class="${contact.icon}"></i>
+                                        <div>
+                                            <div style="font-weight: 600;">${contact.text}</div>
+                                            <div style="font-size: 0.85rem; color: var(--medium-gray);">${contact.subtext}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <p style="margin-top: 15px; padding: 10px; background: var(--light-gold); border-radius: 8px; font-size: 0.9rem;">
+                                <i class="fas fa-clock"></i> Response time: 2 business hours for technical inquiries
+                            </p>
+                        </div>
+                    `;
+                }
+                else if (lowerMsg.includes('hour') || lowerMsg.includes('open') || lowerMsg.includes('close') || lowerMsg.includes('operat')) {
+                    response = botResponses[currentLanguage].hours;
+                }
+                else if (lowerMsg.includes('quote') || lowerMsg.includes('price') || lowerMsg.includes('cost') || lowerMsg.includes('estimate')) {
+                    response = botResponses[currentLanguage].quote;
+                    extraHTML = `
+                        <div class="info-card">
+                            <h4><i class="fas fa-file-invoice-dollar"></i> Quotation Process</h4>
+                            <p>For accurate quotations, please include:</p>
+                            <ul>
+                                <li>Project specifications and drawings</li>
+                                <li>Material requirements and quantities</li>
+                                <li>Timeline expectations</li>
+                                <li>Site location and access requirements</li>
+                            </ul>
+                            <p style="margin-top: 15px; padding: 10px; background: var(--light-gold); border-radius: 8px; font-size: 0.9rem;">
+                                <i class="fas fa-calendar-check"></i> Schedule a site visit for complex projects
+                            </p>
+                        </div>
+                    `;
+                }
+                else if (lowerMsg.includes('thank') || lowerMsg.includes('thanks') || lowerMsg.includes('appreciate')) {
+                    response = botResponses[currentLanguage].thanks;
+                }
+                else if (lowerMsg.includes('clear chat') || lowerMsg.includes('clear history') || lowerMsg.includes('delete chat')) {
+                    // Don't process clear chat through normal message flow
+                    return;
+                }
+                else {
+                    response = botResponses[currentLanguage].unknown;
+                }
+                
+                // Send the response
+                addBotMessage(response + extraHTML, currentLanguage);
+            }
+
+            // Quick question buttons
+            document.querySelectorAll('.quick-btn, .suggestion-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    
+                    // Add user message
+                    let userQuestion = '';
+                    switch(question) {
+                        case 'location': userQuestion = "Where is your company located?"; break;
+                        case 'services': userQuestion = "What engineering services do you provide?"; break;
+                        case 'products': userQuestion = "What products do you manufacture and supply?"; break;
+                        case 'partners': userQuestion = "Do you have any strategic partners?"; break;
+                        case 'contact': userQuestion = "How can I contact your engineering team?"; break;
+                        case 'hours': userQuestion = "What are your business operating hours?"; break;
+                        case 'quote': userQuestion = "How do I request a quotation for a project?"; break;
+                    }
+                    
+                    addUserMessage(userQuestion);
+                    
+                    // Show typing indicator
+                    showTypingIndicator();
+                    
+                    // Process after a delay
+                    setTimeout(() => {
+                        removeTypingIndicator();
+                        processMessage(userQuestion);
+                    }, 1200);
+                });
+            });
+
+            // Get current time for messages
+            function getCurrentTime() {
+                const now = new Date();
+                return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            }
+
+            // Mark as read function
+            window.markAsRead = function(element) {
+                element.innerHTML = '<i class="fas fa-check-double"></i> Read';
+                element.style.color = 'var(--primary-gold)';
+                element.style.fontWeight = '600';
+                element.style.cursor = 'default';
+            };
+
+            // Clear chat functionality
+            clearChatBtn.addEventListener('click', function() {
+                confirmationModal.style.display = 'block';
+            });
+
+            confirmClearBtn.addEventListener('click', function() {
+                confirmationModal.style.display = 'none';
+                
+                // Clear all messages except the welcome message
+                const messages = chatMessages.querySelectorAll('.message, .typing-indicator');
+                messages.forEach(msg => msg.remove());
+                
+                // Remove welcome message if it exists
+                const welcomeMsg = chatMessages.querySelector('.welcome-message');
+                if (welcomeMsg) {
+                    welcomeMsg.remove();
+                }
+                
+                // Add confirmation message
+                addBotMessage(botResponses[currentLanguage].clear_chat, currentLanguage);
+                
+                // Add a fresh welcome message
+                const welcomeDiv = document.createElement('div');
+                welcomeDiv.className = 'welcome-message';
+                welcomeDiv.innerHTML = `
+                    <h2><i class="fas fa-robot"></i> Welcome to Peo Engineering Assistant</h2>
+                    <p>Hello! I'm your professional engineering assistant. I can help you with information about Peo Engineering's services, products, and solutions.</p>
+                    <p>Ask me about our location, services, products, partnerships, or contact information.</p>
+                    
+                    <div class="quick-questions">
+                        <div class="quick-btn" data-question="location">📍 Where are you located?</div>
+                        <div class="quick-btn" data-question="services">🛠️ What services do you offer?</div>
+                        <div class="quick-btn" data-question="products">📦 What products do you supply?</div>
+                        <div class="quick-btn" data-question="partners">🤝 Who are your partners?</div>
+                        <div class="quick-btn" data-question="contact">📞 How can I contact you?</div>
+                    </div>
+                `;
+                chatMessages.prepend(welcomeDiv);
+                
+                // Re-attach event listeners to quick buttons
+                welcomeDiv.querySelectorAll('.quick-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const question = this.getAttribute('data-question');
+                        
+                        let userQuestion = '';
+                        switch(question) {
+                            case 'location': userQuestion = "Where is your company located?"; break;
+                            case 'services': userQuestion = "What engineering services do you provide?"; break;
+                            case 'products': userQuestion = "What products do you manufacture and supply?"; break;
+                            case 'partners': userQuestion = "Do you have any strategic partners?"; break;
+                            case 'contact': userQuestion = "How can I contact your engineering team?"; break;
+                        }
+                        
+                        addUserMessage(userQuestion);
+                        
+                        showTypingIndicator();
+                        
+                        setTimeout(() => {
+                            removeTypingIndicator();
+                            processMessage(userQuestion);
+                        }, 1200);
+                    });
+                });
+            });
+
+            cancelClearBtn.addEventListener('click', function() {
+                confirmationModal.style.display = 'none';
+            });
+
+            // Voice recognition
+            let isListening = false;
+            let recognition = null;
+            
+            // Check if browser supports speech recognition
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = currentLanguage === 'en' ? 'en-US' : 'zu-ZA';
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    messageInput.value = transcript;
+                    voiceBtn.classList.remove('listening');
+                    isListening = false;
+                    sendMessage();
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error', event.error);
+                    voiceBtn.classList.remove('listening');
+                    isListening = false;
+                    addBotMessage("I couldn't process your voice input. Please try typing your message.", currentLanguage);
+                };
+                
+                recognition.onend = function() {
+                    voiceBtn.classList.remove('listening');
+                    isListening = false;
+                };
+            } else {
+                // Browser doesn't support speech recognition
+                voiceBtn.style.display = 'none';
+            }
+            
+            // Voice button click
+            voiceBtn.addEventListener('click', function() {
+                if (!recognition) return;
+                
+                if (!isListening) {
+                    recognition.lang = currentLanguage === 'en' ? 'en-US' : 'zu-ZA';
+                    recognition.start();
+                    voiceBtn.classList.add('listening');
+                    isListening = true;
+                    addBotMessage("Listening... Please speak clearly.", currentLanguage);
+                } else {
+                    recognition.stop();
+                    voiceBtn.classList.remove('listening');
+                    isListening = false;
+                }
+            });
+
+            // Send button click
+            sendBtn.addEventListener('click', sendMessage);
+
+            // Enter key to send message
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Auto-focus on input when modal opens
+            openChatBtn.addEventListener('click', function() {
+                setTimeout(() => {
+                    messageInput.focus();
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

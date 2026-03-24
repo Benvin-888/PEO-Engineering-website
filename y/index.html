@@ -1,0 +1,3181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peo Engineering | Precision Engineering Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #F5E8B5;
+            --pure-white: #FFFFFF;
+            --off-white: #F8F8F8;
+            --light-gray: #E8E8E8;
+            --medium-gray: #A0A0A0;
+            --dark-gray: #505050;
+            --pure-black: #000000;
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--pure-white);
+            color: var(--pure-black);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Background Animation Elements */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            animation: float 20s infinite linear;
+        }
+
+        .bg-square {
+            position: absolute;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.02) 50%, transparent 70%);
+            animation: rotate 40s infinite linear;
+        }
+
+        .bg-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.03;
+            animation: floatTriangle 25s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(50px, 100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes floatTriangle {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.03;
+            }
+            33% {
+                transform: translate(30px, 50px) rotate(120deg);
+                opacity: 0.05;
+            }
+            66% {
+                transform: translate(-20px, 30px) rotate(240deg);
+                opacity: 0.02;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: transparent;
+            z-index: 1003;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-gold), var(--dark-gold));
+            width: 0%;
+            transition: width 0.1s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Sidebar Styles - Modern Glass Effect */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 400px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: var(--pure-white);
+            padding: 50px 40px;
+            z-index: 1002;
+            transition: var(--transition);
+            box-shadow: 10px 0 50px rgba(0, 0, 0, 0.5);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 50px;
+            padding: 20px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-logo {
+            height: 120px;
+            width: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(212, 175, 55, 0.5));
+            border-radius: 15px;
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+
+        .sidebar-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .sidebar-logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--pure-white);
+            text-align: center;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar-logo-text span {
+            color: var(--primary-gold);
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 10px;
+            text-shadow: 0 2px 8px rgba(212, 175, 55, 0.5);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            color: var(--light-gold);
+            text-decoration: none;
+            font-size: 1.3rem;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: width 0.6s ease;
+            z-index: -1;
+        }
+
+        .sidebar-nav a:hover::after {
+            width: 100%;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--primary-gold);
+            padding-left: 20px;
+            transform: translateX(10px);
+        }
+
+        .sidebar-nav i {
+            width: 40px;
+            color: var(--primary-gold);
+            font-size: 1.3rem;
+        }
+
+        .close-sidebar {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .close-sidebar:hover {
+            transform: rotate(90deg);
+            background: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hamburger Toggle - Always Visible */
+        .hamburger-toggle {
+            position: fixed;
+            top: 35px;
+            right: 35px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--pure-black), #2a2a2a);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hamburger-toggle:hover {
+            background: linear-gradient(135deg, var(--dark-gold), var(--primary-gold));
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .hamburger-toggle span {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: var(--pure-white);
+            margin: 5px 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .hamburger-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+            background-color: var(--primary-gold);
+        }
+
+        .hamburger-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+            background-color: var(--primary-gold);
+        }
+
+        /* Header - Modern Glass Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+            transition: var(--transition);
+            animation: floatLogo 6s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(1deg); }
+            75% { transform: translateY(-5px) rotate(-1deg); }
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--pure-black);
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .logo-text span {
+            color: var(--primary-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-text span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), transparent);
+            border-radius: 3px;
+        }
+
+        /* Hero Section - Modern */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 100px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--pure-white);
+            max-width: 1000px;
+            padding: 0 30px;
+            z-index: 2;
+        }
+
+        .greeting {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--light-gold);
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease-out;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typed-text {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: var(--pure-white);
+            min-height: 120px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        .typed-cursor {
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: var(--pure-black);
+            padding: 20px 45px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 15px;
+            transition: var(--transition);
+            margin-top: 40px;
+            border: none;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .hero-btn:hover::before {
+            left: 100%;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Animated Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--pure-white);
+            font-size: 2.5rem;
+            z-index: 10;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            background: rgba(212, 175, 55, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-25px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-12px) translateX(-50%);
+            }
+        }
+
+        /* Work Showcase Carousel - Modern with Descriptions */
+        .carousel-section {
+            padding: 80px 5%;
+            background-color: var(--pure-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--pure-black);
+            padding-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 6px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            border-radius: 6px;
+        }
+
+        .work-carousel {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .carousel-item {
+            position: relative;
+            padding: 15px;
+            transition: var(--transition);
+        }
+
+        .carousel-img-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 500px;
+            transition: var(--transition);
+        }
+
+        .carousel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .carousel-item:hover .carousel-img {
+            transform: scale(1.05);
+        }
+
+        .carousel-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            color: var(--pure-white);
+            padding: 30px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .carousel-item:hover .carousel-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .carousel-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .carousel-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        /* Enhanced Carousel Navigation */
+        .slick-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pure-black);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .slick-prev {
+            left: 20px;
+        }
+
+        .slick-next {
+            right: 20px;
+        }
+
+        .slick-arrow:hover {
+            background: var(--primary-gold);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .slick-arrow i {
+            transition: var(--transition);
+        }
+
+        .slick-prev:hover i {
+            transform: translateX(-5px);
+        }
+
+        .slick-next:hover i {
+            transform: translateX(5px);
+        }
+
+        /* REFINED CAROUSEL INDICATORS */
+        .slick-dots {
+            bottom: 25px !important;
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+        }
+
+        .slick-dots li {
+            margin: 0 8px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slick-dots li button {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .slick-dots li button::before {
+            display: none !important;
+        }
+
+        .slick-dots li.slick-active button {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+        }
+
+        .slick-dots li button:hover {
+            background: rgba(212, 175, 55, 0.7);
+            transform: scale(1.2);
+        }
+
+        /* Products Section - Updated for Mobile Carousel */
+        .products-section {
+            padding: 80px 5%;
+            background-color: var(--off-white);
+            position: relative;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* Mobile Carousel for Products */
+        .mobile-products-carousel {
+            display: none;
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .product-card {
+            background-color: var(--pure-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            margin: 0 15px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--dark-gold));
+        }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--pure-black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .product-title i {
+            color: var(--primary-gold);
+            font-size: 1.3rem;
+        }
+
+        .product-desc {
+            color: var(--dark-gray);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .product-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 25px;
+            border: 2px solid var(--primary-gold);
+            border-radius: 50px;
+            transition: var(--transition);
+            background: transparent;
+            font-size: 0.9rem;
+        }
+
+        .product-link:hover {
+            background-color: var(--primary-gold);
+            color: var(--pure-white);
+            padding: 10px 30px;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Mobile Carousel Navigation */
+        .mobile-carousel-nav {
+            display: none;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .mobile-carousel-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            border: none;
+            color: var(--pure-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .mobile-carousel-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Why Choose Us Section - PARAGRAPH FORMAT */
+        .why-choose-us {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--pure-black), #1a1a1a);
+            color: var(--pure-white);
+            position: relative;
+        }
+
+        .why-choose-us .section-title {
+            color: var(--pure-white);
+        }
+
+        .why-choose-us .section-title::after {
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .why-choose-us-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--light-gray);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .why-choose-us-content p {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .why-choose-us-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .why-choose-us-content p::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-gold);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .why-choose-us-content strong {
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        /* IMPROVED VIDEO GALLERY SECTION - REFINED CONTROLS */
+        .video-section {
+            padding: 80px 5%;
+            background-color: var(--pure-white);
+            position: relative;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .video-player-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            background-color: var(--pure-black);
+            height: 600px;
+        }
+
+        #video-player {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .video-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .main-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .video-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            display: block;
+        }
+
+        .video-poster:hover {
+            opacity: 0.9;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pure-white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 20;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .play-button:hover {
+            background: var(--primary-gold);
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            gap: 15px;
+        }
+
+        .video-btn {
+            background: rgba(212, 175, 55, 0.9);
+            color: var(--pure-black);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+
+        .video-btn:hover {
+            background: var(--primary-gold);
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .video-info {
+            text-align: center;
+            color: var(--pure-white);
+            flex: 1;
+            padding: 0 20px;
+            min-width: 0;
+        }
+
+        .video-title {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: var(--primary-gold);
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .video-description {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            padding-bottom: 10px;
+        }
+
+        .video-thumb {
+            width: 120px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .video-thumb:hover {
+            opacity: 0.9;
+            transform: translateY(-5px);
+        }
+
+        .video-thumb.active {
+            opacity: 1;
+            border-color: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-thumb-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--pure-white);
+            background: rgba(0, 0, 0, 0.7);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .video-thumb:hover .video-thumb-play {
+            opacity: 1;
+        }
+
+        /* Mobile Video Controls */
+        .mobile-video-controls {
+            display: none;
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .mobile-video-control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.9);
+            border: none;
+            color: var(--pure-black);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-video-control-btn:hover {
+            background: var(--primary-gold);
+            transform: scale(1.1);
+        }
+
+        /* Testimonials Section - SLIDESHOW FORMAT */
+        .testimonials-section {
+            padding: 80px 5%;
+            background-image: url('Logo3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .testimonials-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 1;
+        }
+
+        .testimonials-section .section-title {
+            color: var(--pure-white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials-section .section-title::after {
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-slide {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin: 0 15px;
+        }
+
+        .testimonial-text {
+            color: var(--light-gray);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            font-style: italic;
+            position: relative;
+            padding: 0 30px;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 0;
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.3);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text::after {
+            content: '"';
+            position: absolute;
+            bottom: -60px;
+            right: 0;
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.3);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .author-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-gold);
+        }
+
+        .author-info h4 {
+            color: var(--pure-white);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .author-info p {
+            color: var(--medium-gray);
+            font-size: 1rem;
+        }
+
+        /* Testimonial Slider Navigation */
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .testimonial-nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-nav-btn:hover {
+            background: var(--primary-gold);
+            color: var(--pure-black);
+            transform: scale(1.1);
+            border-color: var(--primary-gold);
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .testimonial-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonial-dot.active {
+            background: var(--primary-gold);
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+
+        .testimonial-dot:hover {
+            background: var(--primary-gold);
+            transform: scale(1.2);
+        }
+
+        /* Collaborators Section */
+        .collaborators-section {
+            padding: 80px 5%;
+            background-color: var(--pure-white);
+            text-align: center;
+            position: relative;
+        }
+
+        .collaborator-logo {
+            max-width: 350px;
+            height: auto;
+            margin: 40px auto;
+            filter: grayscale(100%);
+            transition: var(--transition);
+            padding: 25px;
+            background: var(--off-white);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .collaborator-logo:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer - Improved with Visible Logo */
+        footer {
+            background: linear-gradient(135deg, var(--pure-black), #1a1a1a);
+            color: var(--pure-white);
+            padding: 80px 5% 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--dark-gold));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Improved Footer Logo - Now Visible */
+        .footer-logo-img {
+            height: 120px;
+            width: auto;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            filter: brightness(1.1) contrast(1.1) saturate(1.2);
+        }
+
+        .footer-logo-img:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--primary-gold);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.4);
+            filter: brightness(1.2) contrast(1.2) saturate(1.3);
+        }
+
+        .footer-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--primary-gold);
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-gold);
+        }
+
+        .footer-column p {
+            line-height: 1.7;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .footer-column p i {
+            margin-right: 12px;
+            color: var(--primary-gold);
+            margin-top: 3px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--light-gray);
+            text-decoration: none;
+            margin-bottom: 15px;
+            transition: var(--transition);
+            padding-left: 0;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+            padding-left: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-gold);
+            color: var(--pure-black);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 3px solid var(--primary-gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Floating Icons */
+        .floating-icons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .floating-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pure-white);
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .floating-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .floating-icon:hover::before {
+            left: 100%;
+        }
+
+        .whatsapp-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: 2px solid rgba(37, 211, 102, 0.3);
+        }
+
+        .chatbot-icon {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            font-size: 1.5rem;
+        }
+
+        .floating-icon:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive Design - MOBILE FIRST APPROACH */
+        @media (max-width: 1400px) {
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+            
+            .video-player-container {
+                height: 500px;
+            }
+            
+            .why-choose-us-content {
+                font-size: 1.1rem;
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .typed-text {
+                font-size: 3rem;
+                min-height: 100px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-content {
+                padding: 25px;
+            }
+            
+            .carousel-img-container {
+                height: 450px;
+            }
+            
+            .video-player-container {
+                height: 450px;
+            }
+            
+            .why-choose-us-content {
+                padding: 35px;
+                font-size: 1.1rem;
+            }
+            
+            .testimonial-slide {
+                padding: 40px;
+            }
+            
+            .testimonial-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hamburger-toggle {
+                top: 25px;
+                right: 25px;
+                width: 55px;
+                height: 55px;
+            }
+            
+            .sidebar {
+                width: 320px;
+                padding: 40px 30px;
+            }
+            
+            .sidebar-logo {
+                height: 100px;
+            }
+            
+            .hero {
+                margin-top: 90px;
+            }
+            
+            .typed-text {
+                font-size: 2.5rem;
+                min-height: 80px;
+            }
+            
+            .greeting {
+                font-size: 2rem;
+            }
+            
+            .carousel-img-container {
+                height: 400px;
+            }
+            
+            .slick-arrow {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            
+            .collaborator-logo {
+                max-width: 300px;
+            }
+            
+            .video-player-container {
+                height: 400px;
+            }
+            
+            .play-button {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .video-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .video-title {
+                font-size: 1.5rem;
+            }
+            
+            .footer-logo-img {
+                height: 100px;
+            }
+            
+            .why-choose-us-content {
+                padding: 30px;
+                font-size: 1rem;
+            }
+            
+            .testimonial-slide {
+                padding: 35px;
+            }
+            
+            .testimonial-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Hide desktop video controls, show mobile controls */
+            .video-controls {
+                display: none;
+            }
+            
+            .mobile-video-controls {
+                display: flex;
+            }
+            
+            .video-thumbnails {
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 15px;
+                margin-top: 20px;
+            }
+            
+            .video-thumb {
+                width: 100px;
+                height: 70px;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            header {
+                padding: 15px 5%;
+            }
+            
+            .hero-content {
+                padding: 0 20px;
+            }
+            
+            .typed-text {
+                font-size: 2rem;
+                min-height: 70px;
+            }
+            
+            .greeting {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+            
+            .hero-btn {
+                padding: 18px 35px;
+                font-size: 1rem;
+            }
+            
+            .carousel-img-container {
+                height: 350px;
+            }
+            
+            .slick-arrow {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .slick-prev {
+                left: 10px;
+            }
+            
+            .slick-next {
+                right: 10px;
+            }
+            
+            .carousel-content {
+                padding: 20px;
+                transform: translateY(0);
+                opacity: 1;
+                background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            }
+            
+            /* Switch to carousel for products on mobile */
+            .products-container {
+                display: none;
+            }
+            
+            .mobile-products-carousel {
+                display: block;
+            }
+            
+            .mobile-carousel-nav {
+                display: flex;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .copyright {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .floating-icons {
+                bottom: 25px;
+                right: 25px;
+            }
+            
+            .floating-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.3rem;
+            }
+            
+            .scroll-down {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+                bottom: 40px;
+            }
+            
+            .sidebar-logo {
+                height: 80px;
+            }
+            
+            .sidebar-logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .sidebar-nav a {
+                font-size: 1.1rem;
+                padding: 15px 0;
+            }
+            
+            .video-player-container {
+                height: 350px;
+            }
+            
+            .play-button {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+            
+            .video-info {
+                position: absolute;
+                bottom: 80px;
+                left: 0;
+                right: 0;
+                padding: 0 15px;
+                text-align: center;
+            }
+            
+            .video-title {
+                font-size: 1.3rem;
+                white-space: normal;
+                margin-bottom: 5px;
+            }
+            
+            .video-description {
+                font-size: 0.9rem;
+                /* Standard property for compatibility */
+                line-clamp: 3;
+                -webkit-line-clamp: 3;
+            }
+            
+            .video-thumb {
+                width: 90px;
+                height: 60px;
+            }
+            
+            .footer-logo-img {
+                height: 90px;
+                margin: 0 auto 25px;
+                align-self: center;
+            }
+            
+            .why-choose-us-content {
+                padding: 25px;
+                font-size: 1rem;
+            }
+            
+            .why-choose-us-content p::before {
+                font-size: 1.2rem;
+            }
+            
+            .testimonial-slide {
+                padding: 30px 20px;
+            }
+            
+            .testimonial-text {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            
+            .testimonial-text::before {
+                font-size: 4rem;
+                top: -20px;
+            }
+            
+            .testimonial-text::after {
+                font-size: 4rem;
+                bottom: -40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                margin-top: 80px;
+            }
+            
+            .typed-text {
+                font-size: 1.8rem;
+                min-height: 60px;
+            }
+            
+            .greeting {
+                font-size: 1.4rem;
+            }
+            
+            .hero-btn {
+                padding: 15px 30px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 30px 25px;
+                left: -100%;
+            }
+            
+            .hamburger-toggle {
+                top: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .close-sidebar {
+                top: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.5rem;
+            }
+            
+            .carousel-img-container {
+                height: 300px;
+            }
+            
+            .slick-arrow {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+            
+            .carousel-section,
+            .products-section,
+            .video-section,
+            .testimonials-section,
+            .collaborators-section,
+            .why-choose-us,
+            footer {
+                padding: 60px 4%;
+            }
+            
+            .product-img {
+                height: 220px;
+            }
+            
+            .collaborator-logo {
+                max-width: 250px;
+                padding: 20px;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+            
+            .footer-logo-img {
+                height: 80px;
+            }
+            
+            .video-player-container {
+                height: 280px;
+            }
+            
+            .play-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+            }
+            
+            .mobile-video-control-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+            
+            .video-info {
+                bottom: 70px;
+                padding: 0 10px;
+            }
+            
+            .video-title {
+                font-size: 1.1rem;
+            }
+            
+            .video-description {
+                font-size: 0.8rem;
+            }
+            
+            .video-thumb {
+                width: 80px;
+                height: 50px;
+            }
+            
+            .why-choose-us-content {
+                padding: 20px;
+                font-size: 0.95rem;
+            }
+            
+            .why-choose-us-content p::before {
+                font-size: 1.1rem;
+                top: -2px;
+            }
+            
+            .testimonial-slide {
+                padding: 25px 15px;
+            }
+            
+            .testimonial-text {
+                font-size: 0.95rem;
+            }
+            
+            .testimonial-text::before {
+                font-size: 3rem;
+                top: -15px;
+            }
+            
+            .testimonial-text::after {
+                font-size: 3rem;
+                bottom: -30px;
+            }
+            
+            .author-img {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .author-info h4 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo-text {
+                font-size: 1.3rem;
+            }
+            
+            .logo-img {
+                height: 45px;
+            }
+            
+            .typed-text {
+                font-size: 1.5rem;
+            }
+            
+            .greeting {
+                font-size: 1.2rem;
+            }
+            
+            .hero-btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .carousel-img-container {
+                height: 250px;
+            }
+            
+            .carousel-title {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-desc {
+                font-size: 0.9rem;
+            }
+            
+            .product-title {
+                font-size: 1.4rem;
+            }
+            
+            .product-desc {
+                font-size: 0.9rem;
+            }
+            
+            .sidebar-logo {
+                height: 70px;
+            }
+            
+            .sidebar-nav a {
+                font-size: 1rem;
+                padding: 12px 0;
+            }
+            
+            .video-player-container {
+                height: 220px;
+            }
+            
+            .play-button {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .mobile-video-control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+            
+            .video-title {
+                font-size: 1rem;
+            }
+            
+            .video-description {
+                font-size: 0.75rem;
+            }
+            
+            .footer-logo-img {
+                height: 70px;
+            }
+            
+            .why-choose-us-content {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+            
+            .testimonial-slide {
+                padding: 20px 10px;
+            }
+            
+            .testimonial-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { 
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); 
+            }
+            70% { 
+                box-shadow: 0 0 0 25px rgba(212, 175, 55, 0); 
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); 
+            }
+        }
+
+        /* Background Animation Container */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            animation: float 20s infinite linear;
+        }
+
+        .bg-animation-square {
+            position: absolute;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.02) 50%, transparent 70%);
+            animation: rotate 40s infinite linear;
+        }
+
+        .bg-animation-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.03;
+            animation: floatTriangle 25s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="close-sidebar">
+            <i class="fas fa-times"></i>
+        </div>
+        
+        <!-- Logo in Sidebar -->
+        <div class="sidebar-logo-container">
+            <img src="./images/Logo.jpg" alt="Peo Engineering Logo" class="sidebar-logo">
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#"><i class="fas fa-home"></i> Home</a>
+            <a href="Services.html"><i class="fas fa-box-open"></i> Services</a>
+            <a href="Aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="Contact.html"><i class="fas fa-map-marker-alt"></i> Contact</a>
+        </nav>
+    </div>
+
+    <!-- Hamburger Toggle - Always Visible -->
+    <div class="hamburger-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo-container">
+            <img src="./images/Logo.jpg" alt="Peo Engineering Logo" class="logo-img">
+            <div class="logo-text">PEO <span>ENGINEERING</span></div>
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="vid1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="greeting" id="greeting"></div>
+            <div class="typed-text" id="typed-text"></div>
+            <a href="Contact.html#contact-form" class="hero-btn">Get In Touch <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <!-- Animated Scroll Down Indicator -->
+        <div class="scroll-down" onclick="scrollToSection('carousel')">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Work Showcase Carousel -->
+    <section class="carousel-section" id="carousel">
+        <h2 class="section-title animate-on-scroll">Our Engineering Work Showcase</h2>
+        <div class="work-carousel animate-on-scroll">
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/steel cutting.png" alt="Steel Cutting" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">Steel Cutting</h3>
+                        <p class="carousel-desc">Precision steel cutting using state-of-the-art CNC machines for accurate and clean cuts. Our advanced technology ensures minimal material waste and maximum efficiency for all your steel cutting needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/steel bending.jpg" alt="Steel Bending" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">Steel Bending</h3>
+                        <p class="carousel-desc">Advanced steel bending techniques to create complex shapes and structures with precision. We handle bending for all steel grades and thicknesses, ensuring perfect results every time.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/plasma cutting.png" alt="Plasma Cutting" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">Plasma Cutting</h3>
+                        <p class="carousel-desc">High-precision plasma cutting for metals of various thicknesses with minimal heat distortion. Our plasma cutting services deliver clean, precise cuts for complex designs and industrial applications.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/Co2 Welding.jpg" alt="CO2 Welding" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">CO2 Welding</h3>
+                        <p class="carousel-desc">Professional CO2 welding services for strong, durable, and high-quality welds on all metal types. Our certified welders ensure structural integrity and longevity for all welded components.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/accentric.png" alt="Accentric Pressing" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">Accentric Pressing</h3>
+                        <p class="carousel-desc">Specialized accentric pressing for forming metal components with exceptional accuracy and consistency. Our pressing capabilities handle everything from small brackets to large structural components.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/angle cutting.png" alt="Angle Iron Cutting and Bending" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">Angle Iron Cutting & Bending</h3>
+                        <p class="carousel-desc">Custom angle iron fabrication with precision cutting and bending to meet exact specifications. We specialize in creating structural components for construction, industrial, and commercial applications.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-img-container">
+                    <img src="./images/steel racking.jpg" alt="Steel Racking" class="carousel-img">
+                    <div class="carousel-content">
+                        <h3 class="carousel-title">Refurbishing steel racking</h3>
+                        <p class="carousel-desc">Expert refurbishing services for steel racking systems, ensuring optimal functionality and safety. Our team specializes in repairing and upgrading existing racking to meet current industry standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title animate-on-scroll">Our Premium Products</h2>
+        
+        <!-- Desktop Grid -->
+        <div class="products-container">
+            <div class="product-card animate-on-scroll">
+                <img src="./images/Scaffolding.jpg" alt="Scaffolding Components" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-layer-group"></i> Scaffolding Components</h3>
+                    <p class="product-desc">Heavy and light duty scaffolding components for all construction needs. Durable, safe, and compliant with industry standards.</p>
+                    <a href="https://pinnaclescaffolding.co.za/" class="product-link">View Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://barkersfencing.com/wp-content/uploads/2021/08/StronGuardRCS-HVM-perimeter-fence-2-scaled.jpg" alt="Palisade Fencing" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-fence"></i> Palisade Fencing</h3>
+                    <p class="product-desc">High-security palisade fencing solutions for industrial, commercial, and residential properties. Custom designs available.</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://i.pinimg.com/originals/d4/67/33/d46733fad4b5d1088244fa7656dadc50.jpg" alt="Shopping Centre Designs" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-store"></i> Shopping Centre Designs</h3>
+                    <p class="product-desc">Custom steel sitting areas, benches, and refuse bins for shopping centres and public spaces.</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://i0.wp.com/letsbraai.co.uk/wp-content/uploads/2022/07/Stainless-Steel-Mobile-Braai-with-Coal-Maker.png?fit=1000%2C1000&ssl=1" alt="Mobile Braai Stands" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-fire"></i> Mobile Braai Stands</h3>
+                    <p class="product-desc">Portable and stationary braai stands made from quality steel. Perfect for outdoor gatherings and events.</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construction Components" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-tools"></i> Construction Components</h3>
+                    <p class="product-desc">Assorted construction steel components including beams, columns, brackets, and custom fabrication.</p>
+                    <a href="Services.html" class="product-link">View Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://ixp.glmetalfab.com/2020/04/double-stringer-floating-stair-metal-railing-horizontal-bars-wrought-iron-rail-wood-treads-modern-home.jpg" alt="Staircases" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-stairs"></i> Staircases & Stairways</h3>
+                    <p class="product-desc">Custom designed staircases and stairways for residential, commercial, and industrial applications.</p>
+                    <a href="Services.html" class="product-link">View Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- NEW: Steel Rackings Product -->
+            <div class="product-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Steel Rackings" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-warehouse"></i> Steel Rackings</h3>
+                    <p class="product-desc">Heavy-duty steel racking systems for warehouses, factories, and storage facilities. Custom designed to maximize your storage space.</p>
+                    <a href="Services.html" class="product-link">View Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Carousel -->
+        <div class="mobile-products-carousel">
+            <div class="product-card animate-on-scroll">
+                <img src="./images/Scaffolding.jpg" alt="Scaffolding Components" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-layer-group"></i> Scaffolding Components</h3>
+                    <p class="product-desc">Heavy and light duty scaffolding components for all construction needs. Durable, safe, and compliant with industry standards.</p>
+                    <a href="https://pinnaclescaffolding.co.za/" class="product-link">View Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://barkersfencing.com/wp-content/uploads/2021/08/StronGuardRCS-HVM-perimeter-fence-2-scaled.jpg" alt="Palisade Fencing" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-fence"></i> Palisade Fencing</h3>
+                    <p class="product-desc">High-security palisade fencing solutions for industrial, commercial, and residential properties. Custom designs available.</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <img src="https://i0.wp.com/letsbraai.co.uk/wp-content/uploads/2022/07/Stainless-Steel-Mobile-Braai-with-Coal-Maker.png?fit=1000%2C1000&ssl=1" alt="Mobile Braai Stands" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-store"></i> Mobile Braai Stands</h3>
+                    <p class="product-desc">Portable and stationary braai stands made from quality steel. Perfect for outdoor gatherings and events.</p>
+                </div>
+            </div>
+            <!-- NEW: Steel Rackings for Mobile -->
+            <div class="product-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Steel Rackings" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title"><i class="fas fa-warehouse"></i> Steel Rackings</h3>
+                    <p class="product-desc">Heavy-duty steel racking systems for warehouses, factories, and storage facilities. Custom designed to maximize your storage space.</p>
+                    <a href="Services.html" class="product-link">View Products <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Carousel Navigation -->
+        <div class="mobile-carousel-nav">
+            <button class="mobile-carousel-btn" id="prev-product">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="mobile-carousel-btn" id="next-product">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section - PARAGRAPH FORMAT -->
+    <section class="why-choose-us" id="why-choose-us">
+        <h2 class="section-title animate-on-scroll">Why Choose PEO Engineering</h2>
+        <div class="why-choose-us-content animate-on-scroll">
+            <p><strong>With over 20 years of industry experience</strong>, PEO Engineering brings unmatched expertise and knowledge to every project, ensuring quality and reliability that only comes from decades of specialized practice.</p>
+            
+            <p><strong>Our commitment to quality assurance</strong> means we adhere to the highest standards with rigorous testing and inspection processes for all our products and services, guaranteeing exceptional results every time.</p>
+            
+            <p><strong>Utilizing advanced technology and state-of-the-art machinery</strong>, we deliver precision, efficiency, and superior results in all our engineering solutions, staying ahead of industry innovations.</p>
+            
+            <p><strong>Our team of certified engineers, welders, and fabricators</strong> are highly skilled professionals dedicated to excellence, bringing technical expertise and craftsmanship to every project.</p>
+            
+            <p><strong>We respect your deadlines</strong> with efficient project management and streamlined processes for on-time delivery every time, understanding that your schedule is as important as quality.</p>
+            
+            <p><strong>Customer-focused approach</strong> ensures personalized service, clear communication, and dedicated support throughout your project, from initial consultation to final delivery and beyond.</p>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section - IMPROVED with Mobile Controls -->
+    <section class="video-section" id="video-section">
+        <h2 class="section-title animate-on-scroll">Our Engineering in Action Videos</h2>
+        <div class="video-player-container animate-on-scroll">
+            <div id="video-player">
+                <!-- Video will be loaded here -->
+            </div>
+            <div id="video-poster" class="video-poster">
+                <img src="https://www.servicesteel.org/wp-content/uploads/2022/03/how-to-cut-steel-1-700x467.jpg" alt="Video Poster" style="width:100%; height:100%; object-fit:cover;">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            
+            <!-- Desktop Video Controls -->
+            <div class="video-controls">
+                <button id="prev-video" class="video-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="video-info">
+                    <h3 id="video-title" class="video-title">Precision Steel Cutting</h3>
+                    <p id="video-description" class="video-description">Watch our state-of-the-art CNC machines in action, delivering precise cuts with minimal material waste.</p>
+                </div>
+                
+                <button id="next-video" class="video-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Video Controls -->
+            <div class="mobile-video-controls">
+                <button id="mobile-prev-video" class="mobile-video-control-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="mobile-play-video" class="mobile-video-control-btn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="mobile-next-video" class="mobile-video-control-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="video-thumbnails" id="video-thumbnails">
+            <!-- Thumbnails will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Testimonials Section - SLIDESHOW FORMAT -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-overlay"></div>
+        <h2 class="section-title animate-on-scroll">Client Testimonials</h2>
+        
+        <div class="testimonials-slider animate-on-scroll">
+            <div class="testimonial-slide">
+                <p class="testimonial-text">Peo Engineering delivered exceptional quality on our industrial project. Their attention to detail and commitment to deadlines was impressive. The precision and craftsmanship exceeded our expectations.</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="author-img">
+                    <div class="author-info">
+                        <h4>James Wilson</h4>
+                        <p>Project Manager, Industrial Builders Inc.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">The scaffolding components supplied by Peo Engineering were top-notch. Their team provided excellent support throughout our construction project. Their reliability and quality are unmatched in the industry.</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="author-img">
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>CEO, Construction Solutions Ltd.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">Working with Peo Engineering was a game-changer for our manufacturing facility. Their precision engineering helped us streamline production and improve efficiency by 40%.</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Client" class="author-img">
+                    <div class="author-info">
+                        <h4>Michael Chen</h4>
+                        <p>Operations Director, Advanced Manufacturing Co.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">Their steel fabrication services are second to none. The quality and precision of their work helped us complete our commercial project ahead of schedule and under budget.</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="author-img">
+                    <div class="author-info">
+                        <h4>Rachel Martinez</h4>
+                        <p>Director, Commercial Developments Ltd.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Testimonial Navigation -->
+        <div class="testimonial-nav">
+            <button id="prev-testimonial" class="testimonial-nav-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="next-testimonial" class="testimonial-nav-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="testimonial-dots" id="testimonial-dots">
+            <!-- Dots will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <!-- Visible Logo -->
+                <img src="./images/Logo.jpg" alt="Peo Engineering Logo" class="footer-logo-img">
+                <h3>PEO Engineering</h3>
+                <p>Precision engineering solutions with over 20 years of industry experience. We specialize in metal fabrication, welding, and custom engineering projects.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="Services.html">Our Work</a>
+                    <a href="Services.html">Our Products</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="Contact.html">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Unit 51, Sildale Park, Silvertondale, Conveyor Road, Pretoria</p>
+                <p><i class="fas fa-phone"></i> +27 (012) 804-6406</p>
+                <p><i class="fas fa-envelope"></i> info@peoengineering.co.za</p>
+                <p><i class="fas fa-envelope"></i> sales@peoengineering.co.za</p>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3590.241245482284!2d28.229794815019863!3d-25.855715683597075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9565c1c3b3b3b3%3A0x1c3b3b3b3b3b3b3b!2sUnit%2051%2C%20Sildale%20Park%2C%20Silvertondale%2C%20Conveyor%20Road%2C%20Pretoria!5e0!3m2!1sen!2sza!4v1678888888888!5m2!1sen!2sza" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div>&copy; 2026 Peo Engineering. All Rights Reserved.</div>
+            <div>Designed with Precision & Excellence</div>
+        </div>
+    </footer>
+
+    <!-- Floating Icons -->
+    <div class="floating-icons">
+        <a href="https://wa.me/27695791637" target="_blank" class="floating-icon whatsapp-icon pulse">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="Chatbot.html" class="floating-icon chatbot-icon">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Background Animation
+            function initBackgroundAnimation() {
+                const bgAnimation = document.getElementById('bgAnimation');
+                const colors = [
+                    'rgba(212, 175, 55, 0.03)',
+                    'rgba(212, 175, 55, 0.02)',
+                    'rgba(212, 175, 55, 0.01)'
+                ];
+                
+                // Create circles
+                for (let i = 0; i < 8; i++) {
+                    const circle = document.createElement('div');
+                    circle.className = 'bg-animation-circle';
+                    circle.style.width = Math.random() * 200 + 50 + 'px';
+                    circle.style.height = circle.style.width;
+                    circle.style.left = Math.random() * 100 + '%';
+                    circle.style.top = Math.random() * 100 + '%';
+                    circle.style.background = `radial-gradient(circle, ${colors[Math.floor(Math.random() * colors.length)]} 0%, transparent 70%)`;
+                    circle.style.animationDuration = Math.random() * 20 + 15 + 's';
+                    circle.style.animationDelay = Math.random() * 5 + 's';
+                    bgAnimation.appendChild(circle);
+                }
+                
+                // Create squares
+                for (let i = 0; i < 5; i++) {
+                    const square = document.createElement('div');
+                    square.className = 'bg-animation-square';
+                    square.style.width = Math.random() * 100 + 30 + 'px';
+                    square.style.height = square.style.width;
+                    square.style.left = Math.random() * 100 + '%';
+                    square.style.top = Math.random() * 100 + '%';
+                    square.style.animationDuration = Math.random() * 30 + 20 + 's';
+                    square.style.animationDelay = Math.random() * 5 + 's';
+                    bgAnimation.appendChild(square);
+                }
+                
+                // Create triangles
+                for (let i = 0; i < 6; i++) {
+                    const triangle = document.createElement('div');
+                    triangle.className = 'bg-animation-triangle';
+                    const size = Math.random() * 60 + 20;
+                    triangle.style.borderWidth = '0 ' + size + 'px ' + (size * 1.732) + 'px ' + size + 'px';
+                    triangle.style.borderColor = 'transparent transparent rgba(212, 175, 55, 0.03) transparent';
+                    triangle.style.left = Math.random() * 100 + '%';
+                    triangle.style.top = Math.random() * 100 + '%';
+                    triangle.style.animationDuration = Math.random() * 25 + 15 + 's';
+                    triangle.style.animationDelay = Math.random() * 5 + 's';
+                    bgAnimation.appendChild(triangle);
+                }
+            }
+            
+            initBackgroundAnimation();
+
+            // Hamburger Toggle and Sidebar
+            $('.hamburger-toggle').click(function() {
+                $(this).toggleClass('active');
+                $('.sidebar').toggleClass('active');
+                $('body').toggleClass('sidebar-open');
+            });
+
+            $('.close-sidebar').click(function() {
+                $('.hamburger-toggle').removeClass('active');
+                $('.sidebar').removeClass('active');
+                $('body').removeClass('sidebar-open');
+            });
+
+            // Close sidebar when clicking on a link
+            $('.sidebar-nav a').click(function() {
+                $('.hamburger-toggle').removeClass('active');
+                $('.sidebar').removeClass('active');
+                $('body').removeClass('sidebar-open');
+            });
+
+            // Close sidebar when clicking outside on mobile
+            $(document).on('click', function(event) {
+                if ($(window).width() <= 768) {
+                    if (!$(event.target).closest('.sidebar').length && 
+                        !$(event.target).closest('.hamburger-toggle').length && 
+                        $('.sidebar').hasClass('active')) {
+                        $('.hamburger-toggle').removeClass('active');
+                        $('.sidebar').removeClass('active');
+                        $('body').removeClass('sidebar-open');
+                    }
+                }
+            });
+
+            // Initialize Slick Carousel for Work Showcase with Enhanced Arrows
+            $('.work-carousel').slick({
+                dots: true,
+                infinite: true,
+                speed: 800,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 5000,
+                fade: true,
+                cssEase: 'cubic-bezier(0.7, 0, 0.3, 1)',
+                arrows: true,
+                prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-chevron-left"></i></button>',
+                nextArrow: '<button type="button" class="slick-next"><i class="fas fa-chevron-right"></i></button>',
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            arrows: true,
+                            dots: true
+                        }
+                    }
+                ]
+            });
+
+            // Greeting based on time of day
+            function setGreeting() {
+                const hour = new Date().getHours();
+                let greeting = "";
+                
+                if (hour < 12) {
+                    greeting = "Good Morning! Welcome to PEO ENGINEERING.";
+                } else if (hour < 16) {
+                    greeting = "Good Afternoon! Welcome to PEO ENGINEERING.";
+                } else {
+                    greeting = "Good Evening! Welcome to PEO ENGINEERING.";
+                }
+                
+                document.getElementById("greeting").textContent = greeting;
+            }
+
+            // Initialize greeting
+            setGreeting();
+
+            // Initialize Typed.js for typing effect
+            new Typed('#typed-text', {
+                strings: [
+                    'Welcome to Peo Engineering',
+                    'Precision Engineering Solutions',
+                    'Innovative Metal Fabrication',
+                    'Quality Craftsmanship giving the best services',
+                    'Your Trusted Engineering Partner'
+                ],
+                typeSpeed: 70,
+                backSpeed: 50,
+                backDelay: 3000,
+                startDelay: 1000,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|',
+                contentType: 'html'
+            });
+
+            // Mobile Products Carousel
+            let currentProductIndex = 0;
+            const mobileProductCards = $('.mobile-products-carousel .product-card');
+            const totalProducts = mobileProductCards.length;
+            
+            function showProduct(index) {
+                mobileProductCards.hide();
+                mobileProductCards.eq(index).show();
+            }
+            
+            $('#prev-product').click(function() {
+                currentProductIndex = (currentProductIndex - 1 + totalProducts) % totalProducts;
+                showProduct(currentProductIndex);
+            });
+            
+            $('#next-product').click(function() {
+                currentProductIndex = (currentProductIndex + 1) % totalProducts;
+                showProduct(currentProductIndex);
+            });
+            
+            // Initialize mobile product carousel
+            if ($(window).width() <= 768) {
+                showProduct(0);
+            }
+
+            // IMPROVED VIDEO GALLERY FUNCTIONALITY with Mobile Controls
+            const videos = [
+                {
+                    title: "Peo Engineering",
+                    description: "Where quality Services to our customer matters",
+                    src: "https://www.youtube.com/embed/Qlw4qYdiF_Q",
+                    thumbnail: "./images/Logo.jpg",
+                    poster: "./images/Logo.jpg"
+                },
+                {
+                    title: "Advanced Welding Techniques",
+                    description: "Our certified welders demonstrate professional CO2 welding for strong, durable, and high-quality welds.",
+                    src: "https://www.youtube.com/embed/zbwFJlrR2Ho",
+                    thumbnail: "./images/Co2 Welding.jpg",
+                    poster: "./images/Co2 Welding.jpg"
+                },
+                {
+                    title: "Steel Bending Process",
+                    description: "Advanced steel bending techniques to create complex shapes and structures with precision.",
+                    src: "https://www.youtube.com/embed/VnBc7rvY4wc",
+                    thumbnail: "./images/steel bending.jpg",
+                    poster: "./images/steel bending.jpg"
+                },
+                {
+                    title: "Plasma Cutting Technology",
+                    description: "High-precision plasma cutting for metals of various thicknesses with minimal heat distortion.",
+                    src: "https://www.youtube.com/embed/wgHHZIWlC-c",
+                    thumbnail: "./images/plasma cutting.png",
+                    poster: "./images/plasma cutting.png"
+                },
+            ];
+
+            let currentVideoIndex = 0;
+            const videoPlayer = document.getElementById('video-player');
+            const videoPoster = document.getElementById('video-poster');
+            const videoTitle = document.getElementById('video-title');
+            const videoDescription = document.getElementById('video-description');
+            const prevBtn = document.getElementById('prev-video');
+            const nextBtn = document.getElementById('next-video');
+            const mobilePrevBtn = document.getElementById('mobile-prev-video');
+            const mobilePlayBtn = document.getElementById('mobile-play-video');
+            const mobileNextBtn = document.getElementById('mobile-next-video');
+            const playButton = document.querySelector('.play-button');
+            const videoThumbnails = document.getElementById('video-thumbnails');
+
+            // Initialize video gallery
+            function initVideoGallery() {
+                // Load first video
+                loadVideo(currentVideoIndex);
+                
+                // Create thumbnails
+                videos.forEach((video, index) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = `video-thumb ${index === currentVideoIndex ? 'active' : ''}`;
+                    thumb.innerHTML = `
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="video-thumb-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    `;
+                    thumb.addEventListener('click', () => {
+                        currentVideoIndex = index;
+                        loadVideo(currentVideoIndex);
+                        updateThumbnails();
+                    });
+                    videoThumbnails.appendChild(thumb);
+                });
+                
+                // Add event listeners for desktop buttons
+                prevBtn.addEventListener('click', () => {
+                    currentVideoIndex = (currentVideoIndex - 1 + videos.length) % videos.length;
+                    loadVideo(currentVideoIndex);
+                    updateThumbnails();
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+                    loadVideo(currentVideoIndex);
+                    updateThumbnails();
+                });
+                
+                // Add event listeners for mobile buttons
+                mobilePrevBtn.addEventListener('click', () => {
+                    currentVideoIndex = (currentVideoIndex - 1 + videos.length) % videos.length;
+                    loadVideo(currentVideoIndex);
+                    updateThumbnails();
+                });
+                
+                mobilePlayBtn.addEventListener('click', () => {
+                    playVideo();
+                    // Change button to pause icon
+                    const icon = mobilePlayBtn.querySelector('i');
+                    if (icon.classList.contains('fa-play')) {
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                    } else {
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        pauseVideo();
+                    }
+                });
+                
+                mobileNextBtn.addEventListener('click', () => {
+                    currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+                    loadVideo(currentVideoIndex);
+                    updateThumbnails();
+                });
+                
+                // Play button event listener
+                playButton.addEventListener('click', playVideo);
+            }
+
+            function loadVideo(index) {
+                const video = videos[index];
+                videoPlayer.innerHTML = ''; // Clear previous player
+                videoTitle.textContent = video.title;
+                videoDescription.textContent = video.description;
+                
+                // Update poster image
+                videoPoster.querySelector('img').src = video.poster;
+                
+                // Show poster and hide video
+                videoPoster.style.display = 'block';
+                playButton.style.display = 'flex';
+                mobilePlayBtn.querySelector('i').className = 'fas fa-play';
+                
+                // Create appropriate player based on video type
+                if (video.src.includes('youtube.com/embed')) {
+                    // YouTube video - create iframe
+                    const iframe = document.createElement('iframe');
+                    iframe.className = 'video-iframe';
+                    iframe.src = video.src;
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                    iframe.setAttribute('allowfullscreen', 'true');
+                    iframe.style.display = 'none';
+                    videoPlayer.appendChild(iframe);
+                } else {
+                    // Local video - create video element
+                    const videoElement = document.createElement('video');
+                    videoElement.className = 'main-video';
+                    videoElement.src = video.src;
+                    videoElement.controls = false;
+                    videoElement.style.display = 'none';
+                    videoPlayer.appendChild(videoElement);
+                }
+            }
+
+            function playVideo() {
+                const video = videos[currentVideoIndex];
+                const player = videoPlayer.querySelector('iframe') || videoPlayer.querySelector('video');
+                
+                if (video.src.includes('youtube.com/embed')) {
+                    // YouTube video
+                    player.src = video.src + '?autoplay=1';
+                    player.style.display = 'block';
+                } else {
+                    // Local video
+                    player.play();
+                    player.style.display = 'block';
+                }
+                
+                videoPoster.style.display = 'none';
+                playButton.style.display = 'none';
+                mobilePlayBtn.querySelector('i').className = 'fas fa-pause';
+            }
+
+            function pauseVideo() {
+                const player = videoPlayer.querySelector('iframe') || videoPlayer.querySelector('video');
+                if (player.tagName === 'VIDEO') {
+                    player.pause();
+                }
+                // For YouTube, we can't directly pause, but we can reload without autoplay
+            }
+
+            function updateThumbnails() {
+                const thumbs = document.querySelectorAll('.video-thumb');
+                thumbs.forEach((thumb, index) => {
+                    thumb.classList.toggle('active', index === currentVideoIndex);
+                });
+            }
+
+            // Initialize video gallery
+            initVideoGallery();
+
+            // Testimonials Slideshow
+            let currentTestimonialIndex = 0;
+            const testimonialSlides = $('.testimonial-slide');
+            const totalTestimonials = testimonialSlides.length;
+            
+            function initTestimonials() {
+                // Hide all slides except first
+                testimonialSlides.hide();
+                testimonialSlides.eq(currentTestimonialIndex).show();
+                
+                // Create dots
+                const dotsContainer = $('#testimonial-dots');
+                dotsContainer.empty();
+                
+                for (let i = 0; i < totalTestimonials; i++) {
+                    const dot = $('<div class="testimonial-dot"></div>');
+                    if (i === currentTestimonialIndex) {
+                        dot.addClass('active');
+                    }
+                    
+                    dot.click(() => {
+                        currentTestimonialIndex = i;
+                        showTestimonial(currentTestimonialIndex);
+                        updateTestimonialDots();
+                        resetAutoplay();
+                    });
+                    
+                    dotsContainer.append(dot);
+                }
+                
+                // Navigation buttons
+                $('#prev-testimonial').click(() => {
+                    currentTestimonialIndex = (currentTestimonialIndex - 1 + totalTestimonials) % totalTestimonials;
+                    showTestimonial(currentTestimonialIndex);
+                    updateTestimonialDots();
+                    resetAutoplay();
+                });
+                
+                $('#next-testimonial').click(() => {
+                    currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+                    showTestimonial(currentTestimonialIndex);
+                    updateTestimonialDots();
+                    resetAutoplay();
+                });
+                
+                // Auto-play testimonials
+                let testimonialInterval = setInterval(() => {
+                    currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+                    showTestimonial(currentTestimonialIndex);
+                    updateTestimonialDots();
+                }, 6000);
+                
+                // Reset interval function
+                function resetAutoplay() {
+                    clearInterval(testimonialInterval);
+                    testimonialInterval = setInterval(() => {
+                        currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+                        showTestimonial(currentTestimonialIndex);
+                        updateTestimonialDots();
+                    }, 6000);
+                }
+            }
+            
+            function showTestimonial(index) {
+                testimonialSlides.fadeOut(400, function() {
+                    testimonialSlides.eq(index).fadeIn(400);
+                });
+            }
+            
+            function updateTestimonialDots() {
+                $('.testimonial-dot').removeClass('active');
+                $('.testimonial-dot').eq(currentTestimonialIndex).addClass('active');
+            }
+            
+            // Initialize testimonials
+            initTestimonials();
+
+            // Scroll animation for elements
+            function animateOnScroll() {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 100;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+
+            // Scroll progress indicator
+            function updateScrollProgress() {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercentage = (scrollTop / scrollHeight) * 100;
+                document.getElementById('scrollProgress').style.width = scrollPercentage + '%';
+            }
+
+            // Initial check for elements in view
+            animateOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', function() {
+                animateOnScroll();
+                updateScrollProgress();
+            });
+
+            // Smooth scrolling for anchor links
+            $('a[href*="#"]').on('click', function(e) {
+                if (this.hash !== "" && $(this.hash).length) {
+                    e.preventDefault();
+                    
+                    const hash = this.hash;
+                    
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 80
+                    }, 800, 'easeInOutExpo');
+                }
+            });
+
+            // Function for scroll down arrow
+            window.scrollToSection = function(sectionId) {
+                $('html, body').animate({
+                    scrollTop: $(`#${sectionId}`).offset().top - 80
+                }, 800, 'easeInOutExpo');
+            };
+
+            // Handle window resize for mobile products carousel
+            $(window).resize(function() {
+                if ($(window).width() <= 768) {
+                    showProduct(currentProductIndex);
+                } else {
+                    $('.mobile-products-carousel .product-card').show();
+                }
+                
+                // Adjust sidebar position on resize
+                if ($(window).width() > 768 && $('.sidebar').hasClass('active')) {
+                    $('.hamburger-toggle').removeClass('active');
+                    $('.sidebar').removeClass('active');
+                    $('body').removeClass('sidebar-open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

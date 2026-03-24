@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Peo Engineering</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES (Matching Homepage - Light Background) ===== */
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --light-gold: #F5E8B5;
+            --pure-white: #FFFFFF;
+            --off-white: #F8F8F8;
+            --light-gray: #E8E8E8;
+            --medium-gray: #6c757d;
+            --dark-gray: #2c3e50;
+            --pure-black: #1a2a3a;
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef9e6 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2rem;
+        }
+
+        /* ===== BACKGROUND ANIMATION - LIGHT THEME ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 70%, transparent 100%);
+            animation: float 20s infinite linear;
+        }
+
+        .bg-square {
+            position: absolute;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.04) 50%, transparent 70%);
+            animation: rotate 40s infinite linear;
+        }
+
+        .bg-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.04;
+            animation: floatTriangle 25s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(50px, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes floatTriangle {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.04; }
+            33% { transform: translate(30px, 50px) rotate(120deg); opacity: 0.07; }
+            66% { transform: translate(-20px, 30px) rotate(240deg); opacity: 0.03; }
+        }
+
+        /* ===== MAIN 404 CARD - LIGHT THEME ===== */
+        .error-container {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(0px);
+            border-radius: 40px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(212, 175, 55, 0.15);
+            transition: var(--transition);
+        }
+
+        .error-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.12), 0 0 0 2px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Logo Section - PROMINENT & VISIBLE */
+        .logo-section {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff, #fef9e6);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.02);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .error-logo {
+            height: 90px;
+            width: auto;
+            filter: drop-shadow(0 5px 12px rgba(212, 175, 55, 0.3));
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            margin-top: 12px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--pure-black);
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--primary-gold);
+            font-weight: 900;
+        }
+
+        /* 404 Animated Number - Gold Gradient */
+        .error-code {
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 1rem 0 0.5rem;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--dark-gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.2);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; text-shadow: 0 2px 15px rgba(212, 175, 55, 0.2); }
+            50% { opacity: 0.9; text-shadow: 0 5px 25px rgba(212, 175, 55, 0.4); }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pure-black);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .error-message {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* Animated Divider */
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            margin: 1.5rem auto;
+            border-radius: 3px;
+        }
+
+        /* Helpful Links Section - Light Theme */
+        .help-section {
+            margin: 2rem 0;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.02));
+            border-radius: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .help-title {
+            color: var(--dark-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 0.7rem 1.3rem;
+            border-radius: 50px;
+            color: var(--pure-black);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .quick-link i {
+            color: var(--primary-gold);
+            font-size: 0.9rem;
+        }
+
+        .quick-link:hover {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: white;
+            transform: translateY(-3px);
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .quick-link:hover i {
+            color: white;
+        }
+
+        /* Main CTA Button */
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            color: var(--pure-black);
+            padding: 1rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 60px;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+            border: none;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .home-button:hover::before {
+            left: 100%;
+        }
+
+        .home-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+            color: var(--pure-black);
+        }
+
+        /* Search Box */
+        .search-box {
+            margin: 1.5rem 0 1rem;
+            position: relative;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: var(--off-white);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 60px;
+            color: var(--pure-black);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-gold);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        .search-input::placeholder {
+            color: var(--medium-gray);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            bottom: 5px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 60px;
+            color: var(--pure-black);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-button:hover {
+            transform: scale(0.98);
+            background: var(--dark-gold);
+        }
+
+        /* Footer Note */
+        .error-footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .error-footer a {
+            color: var(--dark-gold);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .error-footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Floating Icons (Matching Homepage Style) */
+        .floating-icons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .floating-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .whatsapp-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .chatbot-icon {
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+        }
+
+        .floating-icon:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Floating greeting message - light theme */
+        .greeting-message {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: var(--dark-gold);
+            z-index: 99;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .greeting-message i {
+            color: var(--primary-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            body {
+                padding: 1.5rem;
+            }
+            .error-card {
+                padding: 2rem 1.5rem;
+            }
+            .error-code {
+                font-size: 5rem;
+            }
+            .error-title {
+                font-size: 1.6rem;
+            }
+            .error-message {
+                font-size: 1rem;
+                padding: 0;
+            }
+            .quick-links {
+                gap: 0.7rem;
+            }
+            .quick-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+            .error-logo {
+                height: 65px;
+            }
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            .home-button {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+            .floating-icons {
+                bottom: 20px;
+                right: 20px;
+            }
+            .floating-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+            }
+            .greeting-message {
+                font-size: 0.75rem;
+                padding: 5px 12px;
+                left: 15px;
+                bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .error-code {
+                font-size: 4rem;
+            }
+            .error-title {
+                font-size: 1.4rem;
+            }
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .quick-link {
+                width: 80%;
+                justify-content: center;
+            }
+            .search-button {
+                padding: 0 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation - Light Theme -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Main 404 Content -->
+    <div class="error-container">
+        <div class="error-card">
+            <!-- PROMINENT LOGO SECTION - Clearly visible -->
+            <div class="logo-section">
+                <div class="logo-wrapper">
+                    <!-- Logo Image: Using relative path ./images/Logo.jpg -->
+                    <img src="./images/Logo.jpg" alt="Peo Engineering Logo" class="error-logo" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23D4AF37\'/%3E%3Ctext x=\'50\' y=\'67\' font-size=\'36\' text-anchor=\'middle\' fill=\'white\' font-weight=\'bold\'%3EPEO%3C/text%3E%3C/svg%3E';">
+                    <div class="logo-text">PEO <span>ENGINEERING</span></div>
+                </div>
+            </div>
+
+            <!-- 404 Animated Code -->
+            <div class="error-code">404</div>
+            <h1 class="error-title">Page Not Found</h1>
+            <p class="error-message">
+                Oops! The page you're looking for seems to have wandered off. 
+                It might have been moved, deleted, or never existed. But don't worry, 
+                we'll help you find your way back to precision engineering solutions.
+            </p>
+            
+            <div class="divider"></div>
+
+            <!-- Helpful Quick Links (Like homepage navigation) -->
+            <div class="help-section">
+                <div class="help-title">
+                    <i class="fas fa-compass"></i> WHERE TO NEXT?
+                </div>
+                <div class="quick-links">
+                    <a href="index.html" class="quick-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="Services.html" class="quick-link"><i class="fas fa-box-open"></i> Services</a>
+                    <a href="Aboutus.html" class="quick-link"><i class="fas fa-info-circle"></i> About Us</a>
+                    <a href="Contact.html" class="quick-link"><i class="fas fa-map-marker-alt"></i> Contact</a>
+                    <a href="index.html#products" class="quick-link"><i class="fas fa-cogs"></i> Our Work</a>
+                </div>
+            </div>
+
+            <!-- Smart Search (helps user find content) -->
+            <div class="search-box">
+                <input type="text" id="errorSearch" class="search-input" placeholder="Search our site... (e.g. welding...)">
+                <button id="searchBtn" class="search-button"><i class="fas fa-search"></i> Go</button>
+            </div>
+
+            <!-- Primary CTA -->
+            <a href="index.html" class="home-button">
+                <i class="fas fa-arrow-left"></i> Back to Homepage
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <!-- Footer with helpful info -->
+            <div class="error-footer">
+                <span><i class="fas fa-exclamation-triangle"></i> Error 404 - Page not found</span>
+                <a href="Contact.html"><i class="fas fa-headset"></i> Need assistance? Contact support</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Icons (Same as Homepage: WhatsApp + Chatbot) -->
+    <div class="floating-icons">
+        <a href="https://wa.me/27695791637" target="_blank" class="floating-icon whatsapp-icon">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="Chatbot.html" class="floating-icon chatbot-icon">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+    </div>
+
+    <script>
+        // ===== BACKGROUND ANIMATION - LIGHT THEME =====
+        function initBackgroundAnimation() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            
+            // Create circles - soft gold tones
+            for (let i = 0; i < 14; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'bg-circle';
+                circle.style.width = Math.random() * 220 + 50 + 'px';
+                circle.style.height = circle.style.width;
+                circle.style.left = Math.random() * 100 + '%';
+                circle.style.top = Math.random() * 100 + '%';
+                circle.style.background = `radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, rgba(212, 175, 55, 0.01) 70%, transparent 100%)`;
+                circle.style.animationDuration = Math.random() * 20 + 15 + 's';
+                circle.style.animationDelay = Math.random() * 5 + 's';
+                bgAnimation.appendChild(circle);
+            }
+            
+            // Create squares
+            for (let i = 0; i < 8; i++) {
+                const square = document.createElement('div');
+                square.className = 'bg-square';
+                square.style.width = Math.random() * 110 + 40 + 'px';
+                square.style.height = square.style.width;
+                square.style.left = Math.random() * 100 + '%';
+                square.style.top = Math.random() * 100 + '%';
+                square.style.background = `linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.04) 50%, transparent 70%)`;
+                square.style.animationDuration = Math.random() * 30 + 20 + 's';
+                square.style.animationDelay = Math.random() * 5 + 's';
+                bgAnimation.appendChild(square);
+            }
+            
+            // Create triangles
+            for (let i = 0; i < 8; i++) {
+                const triangle = document.createElement('div');
+                triangle.className = 'bg-triangle';
+                const size = Math.random() * 65 + 25;
+                triangle.style.borderWidth = '0 ' + size + 'px ' + (size * 1.732) + 'px ' + size + 'px';
+                triangle.style.borderColor = `transparent transparent rgba(212, 175, 55, 0.04) transparent`;
+                triangle.style.left = Math.random() * 100 + '%';
+                triangle.style.top = Math.random() * 100 + '%';
+                triangle.style.animationDuration = Math.random() * 25 + 15 + 's';
+                triangle.style.animationDelay = Math.random() * 5 + 's';
+                bgAnimation.appendChild(triangle);
+            }
+        }
+        
+        initBackgroundAnimation();
+
+        // ===== SEARCH FUNCTIONALITY =====
+        const searchInput = document.getElementById('errorSearch');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        function performSearch() {
+            let query = searchInput.value.trim().toLowerCase();
+            if (!query) {
+                alert('Please enter a search term (e.g., scaffolding, welding, contact)');
+                return;
+            }
+            
+            // Map keywords to relevant pages (matching your site structure)
+            const routingMap = {
+                'home': 'index.html',
+                'services': 'Services.html',
+                'about': 'Aboutus.html',
+                'contact': 'Contact.html',
+                'scaffolding': 'https://pinnaclescaffolding.co.za/',
+                'welding': 'Services.html',
+                'steel': 'Services.html',
+                'fencing': 'Services.html',
+                'products': 'Services.html',
+                'braai': 'Services.html',
+                'racking': 'Services.html',
+                'cutting': 'Services.html',
+                'bending': 'Services.html',
+                'plasma': 'Services.html'
+            };
+            
+            let matched = false;
+            for (let [key, url] of Object.entries(routingMap)) {
+                if (query.includes(key)) {
+                    window.location.href = url;
+                    matched = true;
+                    break;
+                }
+            }
+            
+            if (!matched) {
+                alert(`We couldn't find "${query}" directly. Please visit our Services page or contact us for assistance.`);
+                window.location.href = 'Contact.html';
+            }
+        }
+        
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        // ===== GREETING MESSAGE (Light theme) =====
+        const greetingDiv = document.createElement('div');
+        greetingDiv.className = 'greeting-message';
+        
+        const hour = new Date().getHours();
+        let timeGreeting = "";
+        let emoji = "";
+        if (hour < 12) {
+            timeGreeting = "Good Morning!";
+            emoji = "🌞";
+        } else if (hour < 16) {
+            timeGreeting = "Good Afternoon!";
+            emoji = "☀️";
+        } else {
+            timeGreeting = "Good Evening!";
+            emoji = "🌙";
+        }
+        
+        greetingDiv.innerHTML = `<i class="fas fa-smile-wink"></i> ${emoji} ${timeGreeting} Let's get you back on track.`;
+        document.body.appendChild(greetingDiv);
+        
+        // ===== SMOOTH SCROLL FOR QUICK LINKS =====
+        document.querySelectorAll('.quick-link[href*="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.includes("#") && href !== "#") {
+                    e.preventDefault();
+                    const targetId = href.split('#')[1];
+                    if (targetId) {
+                        window.location.href = `index.html#${targetId}`;
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }
+            });
+        });
+        
+        // ===== ANIMATION ON LOAD =====
+        window.addEventListener('load', () => {
+            const card = document.querySelector('.error-card');
+            card.style.animation = 'fadeInUp 0.6s ease-out';
+        });
+        
+        // Logo fallback handling
+        const logoImg = document.querySelector('.error-logo');
+        if (logoImg) {
+            logoImg.onerror = function() {
+                this.onerror = null;
+                this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%23D4AF37"/%3E%3Ctext x="50" y="67" font-size="36" text-anchor="middle" fill="white" font-weight="bold"%3EPEO%3C/text%3E%3C/svg%3E';
+                this.style.background = '#D4AF37';
+                this.style.padding = '5px';
+                this.style.borderRadius = '15px';
+            };
+        }
+        
+        console.log('Peo Engineering - Premium 404 Page | Precision Engineering Solutions (Light Theme)');
+    </script>
+</body>
+</html>
