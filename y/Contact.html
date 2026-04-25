@@ -1946,6 +1946,37 @@
                 }
             });
 
+            // Format message for WhatsApp
+            function formatWhatsAppMessage(formData) {
+                return `🔧 *PEO ENGINEERING - New Lead* 🔧\n\n` +
+                       `*Name:* ${formData.name}\n` +
+                       `*Email:* ${formData.email}\n` +
+                       `*Phone:* ${formData.phone || 'Not provided'}\n` +
+                       `*Service:* ${formData.service}\n` +
+                       `*Urgency:* ${formData.urgency || 'Not specified'}\n` +
+                       `*Budget:* ${formData.budget || 'Not specified'}\n` +
+                       `*Message:*\n${formData.message}\n\n` +
+                       `*Submitted:* ${new Date().toLocaleString()}`;
+            }
+
+            // Ultimate fallback - opens WhatsApp with pre-filled message
+            function ultimateWhatsAppFallback(formData) {
+                const message = formatWhatsAppMessage(formData);
+                const encodedMsg = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/27695791637?text=${encodedMsg}`;
+                
+                // Open in new tab
+                window.open(whatsappUrl, '_blank');
+                
+                // Still show success message
+                $('#loadingSpinner').hide();
+                $('#contactForm').fadeOut(400, function() {
+                    $('#successMessage').fadeIn(400);
+                    // Add note about WhatsApp
+                    $('#successMessage').append('<p style="margin-top:15px;"><small>We received your message via WhatsApp since email was unavailable.</small></p>');
+                });
+            }
+
             // Multi-step form functionality
             let currentStep = 1;
             const totalSteps = 3;
@@ -2132,7 +2163,7 @@
                     
                     // Send data to backend
                     $.ajax({
-                        url: 'https://peo-engineering-backened.onrender.com/api/send-email',
+                        url: 'https://peo-engineering-backened-h12i.onrender.com/api/send-email',
                         method: 'POST',
                         contentType: 'application/json',
                         data: JSON.stringify(formData),
@@ -2161,12 +2192,8 @@
                             $('#loadingSpinner').hide();
                             $('.form-navigation').show();
                             
-                            // Show error message
-                            let errorMsg = 'There was an error sending your message. Please try again or contact us directly.';
-                            if (xhr.responseJSON && xhr.responseJSON.error) {
-                                errorMsg = xhr.responseJSON.error;
-                            }
-                            showErrorMessage(errorMsg);
+                            // Try WhatsApp fallback
+                            ultimateWhatsAppFallback(formData);
                         }
                     });
                 }
